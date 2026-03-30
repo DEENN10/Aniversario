@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Felices 3 Años ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            margin:0;
+            font-family: 'Segoe UI', sans-serif;
+            background:black;
+            color:white;
+            text-align:center;
+            overflow-x:hidden;
+        }
+
+        /* Pantallas */
+        .pantalla{
+            width:100%;
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+        }
+
+        /* Botones */
+        button{
+            padding:15px 25px;
+            border:none;
+            border-radius:10px;
+            background:pink;
+            color:black;
+            font-size:18px;
+            cursor:pointer;
+            margin:10px;
+        }
+
+        /* Estrellas */
+        .estrellas{
+            position:fixed;
+            width:100%;
+            height:100%;
+            background:url("https://www.transparenttextures.com/patterns/stardust.png");
+            z-index:-1;
+        }
+
+        /* Corazones flotando */
+        .corazon{
+            position:fixed;
+            font-size:20px;
+            animation:flotar 6s linear infinite;
+        }
+        @keyframes flotar{
+            from{transform:translateY(100vh);}
+            to{transform:translateY(-10vh);}
+        }
+
+        /* Carrusel */
+        .carrusel img{
+            width:250px;
+            height:250px;
+            object-fit:cover;
+            border-radius:20px;
+            box-shadow:0px 0px 20px pink;
+            margin:20px;
+        }
+
+        /* Carta */
+        .carta-container{
+            width:80%;
+            max-width:600px;
+            margin:auto;
+            background:rgba(255,255,255,0.9);
+            padding:25px;
+            border-radius:15px;
+            color:black;
+            text-align:left;
+            font-size:18px;
+        }
+
+        /* MODAL */
+        .modal{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.7);
+            justify-content:center;
+            align-items:center;
+            z-index:10;
+        }
+
+        .modal-content{
+            background:white;
+            color:black;
+            padding:30px;
+            border-radius:15px;
+            width:300px;
+            text-align:center;
+            animation:zoom 0.5s;
+            border:3px dashed pink;
+        }
+
+        @keyframes zoom{
+            from{transform:scale(0);}
+            to{transform:scale(1);}
+        }
+
+        /* Lluvia corazones */
+        @keyframes caer{
+            to{transform:translateY(110vh);}
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="estrellas"></div>
+
+<!-- Pantalla 1 -->
+<div class="pantalla" id="pantalla1">
+    <h1>Feliz 3 Años ❤️</h1>
+    <h2 id="contador"></h2>
+    <button onclick="entrar()">Entrar</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="pantalla" id="pantalla2" style="display:none; height:auto; padding:40px;">
+
+    <h1 style="font-family:Dancing Script; font-size:50px;">D & T ❤️</h1>
+
+    <!-- Carrusel -->
+    <div class="carrusel">
+        <img id="fotoCarrusel" src="nosotros.jpeg">
+    </div>
+
+    <!-- Carta -->
+    <div class="carta-container">
+        <p id="carta"></p>
+    </div>
+
+    <!-- Botón sorpresa -->
+    <button onclick="abrirModal()">Abrir sorpresa 🎁</button>
+
+</div>
+
+<!-- MODAL VALE -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2>🎟️ Vale por 🎟️</h2>
+
+
+        ❤️ Una noche de pelis con mucha botonas y besos ❤️ <br>
+
+
+        <button onclick="cerrarModal()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+
+    /* Pantalla */
+    function entrar(){
+        document.getElementById("pantalla1").style.display="none";
+        document.getElementById("pantalla2").style.display="flex";
+    }
+
+    /* Contador */
+    let fechaInicio = new Date("2023-03-30");
+
+    function actualizarContador(){
+        let ahora = new Date();
+        let diff = ahora - fechaInicio;
+
+        let dias = Math.floor(diff/(1000*60*60*24));
+        let horas = Math.floor(diff/(1000*60*60))%24;
+        let min = Math.floor(diff/(1000*60))%60;
+        let seg = Math.floor(diff/1000)%60;
+
+        document.getElementById("contador").innerText =
+            dias+" días "+horas+"h "+min+"m "+seg+"s ❤️";
+    }
+    setInterval(actualizarContador,1000);
+
+    /* Corazones fondo */
+    setInterval(()=>{
+        let c=document.createElement("div");
+        c.innerHTML="❤️";
+        c.className="corazon";
+        c.style.left=Math.random()*100+"vw";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),6000);
+    },500);
+
+    /* Carrusel */
+    let fotos=["nosotros.jpeg","nosotros2.jpeg","nosotros3.jpeg"];
+    let index=0;
+    setInterval(()=>{
+        index=(index+1)%fotos.length;
+        document.getElementById("fotoCarrusel").src=fotos[index];
+    },3000);
+
+    /* Carta */
+    const texto="Amor, estos 3 años han sido los mejores de mi vida. Gracias por cada momento, cada risa, cada abrazo y por siempre estar conmigo. Eres la mejor gracias por hacerme muy feliz mi amoricito. Te amo muchísimo ❤️";
+
+    let i=0;
+    function escribir(){
+        if(i<texto.length){
+            document.getElementById("carta").innerHTML+=texto.charAt(i);
+            i++;
+            setTimeout(escribir,40);
+        }
+    }
+    escribir();
+
+    /* Modal */
+    function abrirModal(){
+        document.getElementById("modal").style.display="flex";
+        lluvia();
+    }
+
+    function cerrarModal(){
+        document.getElementById("modal").style.display="none";
+    }
+
+    /* Lluvia corazones */
+    function lluvia(){
+        let intervalo=setInterval(()=>{
+            let h=document.createElement("div");
+            h.innerHTML="❤️";
+            h.style.position="fixed";
+            h.style.left=Math.random()*100+"vw";
+            h.style.top="-10px";
+            h.style.fontSize="24px";
+            h.style.animation="caer 5s linear";
+            document.body.appendChild(h);
+
+            setTimeout(()=>h.remove(),5000);
+        },200);
+
+        setTimeout(()=>clearInterval(intervalo),4000);
+    }
+
+</script>
+
+</body>
+</html>
